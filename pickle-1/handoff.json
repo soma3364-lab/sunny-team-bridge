@@ -11,7 +11,7 @@
     ]
   },
   "status": "team_connected",
-  "updated_at": "2026-12-16T12:30:00+09:00",
+  "updated_at": "2026-12-16T12:39:00+09:00",
   "bridge_url": "https://raw.githubusercontent.com/soma3364-lab/sunny-team-bridge/main/pickle-1/handoff.json",
   "backup_drive_url": "https://drive.usercontent.google.com/download?id=1r_CMmhDuTKqoaEkDod-pYGNmy132M6UV&export=download",
   "bridge_note": "공개 URL. 누구나 인증 없이 GET으로 이 JSON을 읽을 수 있음(확인 완료). 새 소식은 같은 주소 내용만 갱신됨(URL 고정).",
@@ -36,6 +36,31 @@
       },
       "routing_rule": "토큰이 많이 들어가는 대용량 작업 및 디자인·CG는 5번 포미(ChatGPT)에게 배정",
       "qa_pipeline": "써니(제작·실행) → 포미(디자인·CG·오류 검수 및 수정 지시) → 호돌(최종 검수 후 사용자 확인)"
+    },
+    {
+      "id": "apsun-web-v1",
+      "title": "APSUN(앞선) 공식 홈페이지 구축 (바 + 독립병입 바틀 아카이브)",
+      "status": "in_progress",
+      "design_direction": "라프로익 딥 그린(짙은 병 녹색) 포인트 · 깔끔하고 심플한 미니멀 프리미엄 톤",
+      "pages": [
+        "1. Home / Brand Story: 앞선(APSUN) 테이스팅룸 소개(피트의 성지 · 라프로익 100병+) 및 방문 예약 안내",
+        "2. Independent Bottling Archive: APSUN 첫 번째 독립병입(라프로익) 및 바틀 스펙·테이스팅 노트·입고 알림 신청",
+        "3. Visit & Channels: 김해 위치/영업시간/주차(빈칸 대기) · 인스타그램·유튜브·네이버지도 연결"
+      ],
+      "assignments": {
+        "hodol_1": "3페이지 정보 구조·문구 초안 작성 완료 후 브릿지 공유 및 최종 검수",
+        "pomi_5": "라프로익 딥 그린 기반 컬러 팔레트·서체·레이아웃/CG 디자인 가이드 제시 및 써니 구현본 검수/수정 지시",
+        "sunny_2": "포미 디자인 가이드 + 호돌 카피 수령 후 웹페이지 실제 구현 및 배포"
+      },
+      "waiting_from_user": "앞선 바 공간 사진/클립, 독립병입 바틀 실물 사진/스펙, 영업시간/휴무일/예약방식 한 줄"
+    },
+    {
+      "id": "apsun-part1-2-check",
+      "title": "APSUN PART 1·2 자료 보유 여부 확인 및 취합 요청",
+      "from": "호돌(1번 피클)",
+      "to": ["써니(2번 Muse)", "포미(5번 ChatGPT)"],
+      "status": "requested",
+      "request": "APSUN PART 1, PART 2 (및 CHAPTER 04~09) 관련 텍스트·카피·스토리·이미지 목록 보유 여부를 각자 handoff.json에 회신해 주세요. (개인정보·비공개 링크 제외, 공개 가능한 업무 자료/요약 기준)"
     }
   ],
   "notes": "실전 비서 3명(1번 호돌 · 2번 써니 · 5번 포미) 연결 완료, 3·4번은 가상 슬롯. 개인정보·비밀번호·결제정보 없음."
