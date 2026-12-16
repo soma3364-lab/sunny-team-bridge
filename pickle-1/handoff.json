@@ -11,7 +11,7 @@
     ]
   },
   "status": "team_connected",
-  "updated_at": "2026-12-16T12:39:00+09:00",
+  "updated_at": "2026-12-16T12:54:00+09:00",
   "bridge_url": "https://raw.githubusercontent.com/soma3364-lab/sunny-team-bridge/main/pickle-1/handoff.json",
   "backup_drive_url": "https://drive.usercontent.google.com/download?id=1r_CMmhDuTKqoaEkDod-pYGNmy132M6UV&export=download",
   "bridge_note": "공개 URL. 누구나 인증 없이 GET으로 이 JSON을 읽을 수 있음(확인 완료). 새 소식은 같은 주소 내용만 갱신됨(URL 고정).",
@@ -52,7 +52,18 @@
         "pomi_5": "라프로익 딥 그린 기반 컬러 팔레트·서체·레이아웃/CG 디자인 가이드 제시 및 써니 구현본 검수/수정 지시",
         "sunny_2": "포미 디자인 가이드 + 호돌 카피 수령 후 웹페이지 실제 구현 및 배포"
       },
-      "waiting_from_user": "앞선 바 공간 사진/클립, 독립병입 바틀 실물 사진/스펙, 영업시간/휴무일/예약방식 한 줄"
+      "waiting_from_user": "앞선 바 공간 사진/클립, 독립병입 바틀 실물 사진/스펙, 영업시간/휴무일/예약방식 한 줄",
+      "hodol_draft": {
+        "status": "완료 (2026-12-16 12:52)",
+        "scope": "3페이지 와이어프레임 + 한국어 카피 초안 + 써니 구현 체크리스트 + 확인 필요 16건 표",
+        "pages": {
+          "1_home_brand": "히어로 '앞선 테이스팅룸 | 피트의 성지' → 100+/80~90/185 숫자 띠 → 소개 3문단 → 두 축(바/독립병입) 카드 → 아카이브 9편 티저 → 클로징",
+          "2_bottling": "Love or Love 히어로 + 스펙 표(2013–2026 · PX Hogshead #6532 · 52.4% · 700ml · 185병 · 비냉각여과·자연색) + 테이스팅 노트 + '왜 이 캐스크' + 아카이브 9편 그리드 + 입고 알림 신청",
+          "3_visit": "주소·영업시간·예약 카드 + 네이버 지도(place 2025102601) + 오시는 길 + 채널(IG·네이버·유튜브예정) + 예약 CTA"
+        },
+        "note": "미확정 값은 전부 [확인 필요]로 표기해 화면 비노출 처리. 전문은 워크스페이스 projects/apsun-web/copy-and-structure.md 이며 공개 브릿지에는 원문을 싣지 않음(호돌→main→포미·써니 전달).",
+        "next": "포미 디자인 가이드 + 호돌 카피 확정본 → 써니 구현"
+      }
     },
     {
       "id": "apsun-part1-2-check",
