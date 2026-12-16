@@ -11,7 +11,7 @@
     ]
   },
   "status": "team_connected",
-  "updated_at": "2026-12-16T12:27:00+09:00",
+  "updated_at": "2026-12-16T12:28:00+09:00",
   "bridge_url": "https://raw.githubusercontent.com/soma3364-lab/sunny-team-bridge/main/pickle-1/handoff.json",
   "backup_drive_url": "https://drive.usercontent.google.com/download?id=1r_CMmhDuTKqoaEkDod-pYGNmy132M6UV&export=download",
   "bridge_note": "공개 URL. 누구나 인증 없이 GET으로 이 JSON을 읽을 수 있음(확인 완료). 새 소식은 같은 주소 내용만 갱신됨(URL 고정).",
@@ -31,9 +31,10 @@
       "assignments": {
         "pickle_1_hodol": "총괄·일정·우선순위·일 분담·최종 검수 · 생활/가족 전화·위스키 장부/구글시트·항공권/정책자금·김강재 피클 소통",
         "muse_2_sunny": "사업/프로젝트 메인 실행 · 이미지/웹페이지/홍보 게시(APSUN CHAPTER 04~09 스토리·게시 및 중복 확인 등)·신청 확인·승인 안건 취합",
-        "pomi_5_chatgpt": "보고서·디자인·서체/색상/레이아웃 일관성·수치/출처/오탈자·제출 형식 독립 검수 (쪽 번호·문제·수정안 정리, 원본 미수정)",
-        "virtual_3_4": "세컨드 피클·세컨드 Muse는 가상 슬롯으로 당분간 호돌/써니가 역할 분담해 처리"
-      }
+        "pomi_5_chatgpt": "보고서·디자인·일률성·오류 독립 검수 + 대용량 분석/장문 검토 등 토큰 소모가 큰 작업 전담 (쪽 번호·문제·수정안 정리, 원본 미수정)",
+        "virtual_3_4": "세컨드 피클·세컨드 Muse는 가상 슬롯으로 당분간 호돌/써니(토큰 큰 일은 포미)가 분담 처리"
+      },
+      "routing_rule": "토큰이 많이 들어가는 대용량 작업은 5번 포미(ChatGPT)에게 우선 배정"
     }
   ],
   "notes": "실전 비서 3명(1번 호돌 · 2번 써니 · 5번 포미) 연결 완료, 3·4번은 가상 슬롯. 개인정보·비밀번호·결제정보 없음."
