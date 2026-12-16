@@ -1,0 +1,2578 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>APSUN · 앞선 3페이지 통합 시안</title>
+<meta name="description" content="라프로익 100병이 넘는 김해의 테이스팅룸 앞선(APSUN). APSUN의 첫 번째 독립병입 Love or Love와 라프로익 아카이브, 김해 바 방문·예약 안내를 한 곳에 담은 3페이지 통합 홈페이지 시안입니다.">
+<meta name="theme-color" content="#0B2419">
+<style>
+  :root {
+    --green-950: #07190F;
+    --green-900: #0B2419;
+    --green-800: #123524;
+    --green-700: #1B4331;
+    --cream: #F5F2EA;
+    --card: #FCFAF5;
+    --ink: #10261C;
+    --ink-soft: #44524A;
+    --sage: #A9BCB1;
+    --sage-dim: #82988B;
+    --gold: #C8A86B;
+    --gold-soft: #E8D5AA;
+    --gold-ink: #7E6231;
+    --line: rgba(245, 242, 234, 0.14);
+    --gold-line: rgba(200, 168, 107, 0.45);
+    --line-ink: rgba(11, 36, 25, 0.14);
+    --font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+    --font-serif: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-cond: 'Barlow Condensed', 'Pretendard', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--green-900);
+    color: var(--cream);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap {
+    width: 100%;
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+  section[id], article[id], div[id], #top { scroll-margin-top: 104px; }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(9, 30, 21, 0.94);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    backdrop-filter: blur(14px) saturate(1.3);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 8px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    justify-self: start;
+    text-decoration: none;
+    color: var(--cream);
+    padding: 4px 0 8px;
+  }
+  .brand-mark { height: 26px; width: auto; flex: 0 0 auto; }
+  .brand-word {
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.32em;
+    line-height: 1;
+  }
+  .brand-ko {
+    padding-left: 9px;
+    border-left: 1px solid var(--line);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    color: var(--sage);
+  }
+  .brand:focus-visible, .tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0 -22px;
+    padding: 0 8px;
+    border-top: 1px solid var(--line);
+  }
+  .tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    padding: 8px 4px 10px;
+    color: var(--sage);
+    text-decoration: none;
+    line-height: 1.15;
+    transition: color 0.2s ease;
+  }
+  .tab-en {
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    opacity: 0.78;
+    transition: opacity 0.2s ease;
+  }
+  .tab-ko {
+    font-size: 12.5px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .tab::after {
+    content: "";
+    position: absolute;
+    left: 16%; right: 16%; bottom: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.28s ease;
+  }
+  .tab.active { color: var(--cream); }
+  .tab.active .tab-en { opacity: 1; }
+  .tab.active::after { transform: scaleX(1); }
+  .progress {
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 1px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .progress span {
+    display: block;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+
+  /* ---------- Shared type & parts ---------- */
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 12.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    color: var(--gold);
+  }
+  .eyebrow::before {
+    content: "";
+    flex: 0 0 26px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.85;
+  }
+  .display {
+    margin: 20px 0 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.85rem, 9vw, 5.2rem);
+    line-height: 1.04;
+    letter-spacing: 0.005em;
+    color: var(--cream);
+  }
+  .display.small { font-size: clamp(1.75rem, 8.4vw, 4.2rem); }
+  .ko-sub {
+    margin: 16px 0 0;
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(0.98rem, 4.1vw, 1.25rem);
+    letter-spacing: 0.02em;
+    color: var(--sage);
+  }
+  .title-ko {
+    margin: 18px 0 0;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: clamp(1.7rem, 7.4vw, 3.2rem);
+    line-height: 1.32;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .title-ko.on-dark { color: var(--cream); }
+  .lead {
+    margin: 14px 0 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    word-break: keep-all;
+  }
+  .lead.on-dark { color: var(--sage); }
+  .sec-head { min-width: 0; }
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: #0B2419;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    text-decoration: none;
+    padding: 16px 22px 16px 24px;
+    border-radius: 2px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .btn-gold .arr { font-weight: 600; font-size: 1.05em; }
+  .btn-gold:hover { background: #D2B47C; }
+  .btn-gold:active { transform: translateY(1px); }
+  .btn-gold:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+  .link-quiet {
+    color: var(--cream);
+    font-size: 13.5px;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold-line);
+    padding-bottom: 4px;
+  }
+  .link-quiet:hover { border-bottom-color: var(--gold); }
+  .link-quiet:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+  .cta-note {
+    margin: 16px 0 0;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+    color: var(--sage-dim);
+  }
+  .tbd {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    color: var(--gold);
+    background: rgba(200, 168, 107, 0.08);
+    border: 1px dashed rgba(200, 168, 107, 0.6);
+    border-radius: 2px;
+    padding: 3px 7px;
+    white-space: nowrap;
+  }
+  .note-dim {
+    margin: 14px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--sage-dim);
+    letter-spacing: 0.01em;
+    word-break: keep-all;
+  }
+  .plate {
+    position: relative;
+    overflow: hidden;
+    background: #FFFFFF;
+    border-radius: 4px;
+    border: 1px solid rgba(200, 168, 107, 0.35);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+  }
+  .plate img { width: 100%; height: auto; }
+  .plate.dark { background: transparent; border-color: var(--gold-line); box-shadow: none; }
+  .plate.mat { padding: 12px; }
+  .cap-no {
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+  }
+  .cap-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    color: var(--cream);
+  }
+  .cap-ko { font-size: 12.5px; color: var(--sage-dim); letter-spacing: 0.01em; }
+
+  /* ---------- PAGE 1 · HERO ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 540px;
+    min-height: calc(100svh - 100px);
+    background:
+      radial-gradient(120% 80% at 88% 12%, rgba(200, 168, 107, 0.13) 0%, rgba(200, 168, 107, 0) 48%),
+      radial-gradient(95% 75% at 4% 100%, rgba(27, 67, 49, 0.7) 0%, rgba(11, 36, 25, 0) 62%),
+      var(--green-900);
+  }
+  .hero-mark {
+    position: absolute;
+    right: -96px;
+    top: 40px;
+    width: 300px;
+    height: auto;
+    opacity: 0.09;
+    pointer-events: none;
+  }
+  .hero-in {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 56px;
+    padding-bottom: 40px;
+  }
+  .hero h1 {
+    margin: 22px 0 0;
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(2.1rem, 8.9vw, 4.9rem);
+    line-height: 1.24;
+    letter-spacing: -0.03em;
+    color: var(--cream);
+  }
+  .hero h1 .dot { color: var(--gold); font-weight: 500; }
+  .hero-sub {
+    margin: 20px 0 0;
+    font-size: clamp(1rem, 4.2vw, 1.2rem);
+    font-weight: 300;
+    line-height: 1.6;
+    letter-spacing: 0.005em;
+    color: #C7D3C9;
+  }
+  .hero-cta {
+    margin-top: 34px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+  }
+  .hero-meta {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    padding-bottom: 20px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.22em;
+    color: var(--sage-dim);
+  }
+  .scroll-hint { display: inline-flex; align-items: center; gap: 8px; }
+  .scroll-hint i {
+    display: inline-block;
+    width: 1px; height: 16px;
+    background: var(--gold);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  .hero-anim > * { animation: rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hero-anim > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-anim > *:nth-child(2) { animation-delay: 0.13s; }
+  .hero-anim > *:nth-child(3) { animation-delay: 0.22s; }
+  .hero-anim > *:nth-child(4) { animation-delay: 0.32s; }
+  .hero-anim > *:nth-child(5) { animation-delay: 0.42s; }
+
+  /* ---------- PAGE 1 · NUMBERS ---------- */
+  .numbers {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--green-900);
+  }
+  .numbers-in { padding-top: 34px; padding-bottom: 32px; }
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .stat {
+    min-width: 0;
+    padding: 2px 10px;
+    border-left: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.85rem, 8.3vw, 4.3rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    white-space: nowrap;
+    font-feature-settings: "lnum" 1;
+  }
+  .stat-num .sym {
+    font-size: 0.58em;
+    color: var(--gold);
+    vertical-align: 0.12em;
+    margin: 0 0.03em;
+  }
+  .stat-label {
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    color: var(--sage);
+    word-break: keep-all;
+    padding-right: 4px;
+  }
+  .numbers-note {
+    margin: 26px 0 0;
+    font-family: var(--font-serif);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: var(--sage-dim);
+    text-align: right;
+  }
+
+  /* ---------- PAGE 1 · STORY & SYMBOL ---------- */
+  .story { background: var(--green-900); padding: 84px 0 92px; }
+  .philosophy {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+    margin-top: 50px;
+  }
+  .quote {
+    margin: 0;
+    padding-left: 18px;
+    border-left: 1px solid var(--gold-line);
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(1.18rem, 5.1vw, 1.95rem);
+    line-height: 1.62;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    word-break: keep-all;
+  }
+  .philosophy-mark {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 0;
+  }
+  .philosophy-mark .mark { width: 128px; height: auto; margin: 0 auto; }
+  .keys {
+    list-style: none;
+    margin: 0;
+    padding: 20px 0 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .keys li { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .k-no {
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+  }
+  .k-name {
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    color: var(--cream);
+    word-break: keep-all;
+  }
+  .k-en {
+    font-family: var(--font-cond);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--sage-dim);
+  }
+  .keys-note {
+    margin: 18px 0 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--sage);
+    word-break: keep-all;
+  }
+  .keys-note strong {
+    color: var(--gold);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1em;
+  }
+  .chapters {
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+  .chapter { margin: 0; min-width: 0; }
+  .chapter figcaption {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    padding: 0 2px;
+  }
+
+  /* ---------- PAGE 1 · TWO AXES (cream) ---------- */
+  .axes { background: var(--cream); color: var(--ink); padding: 84px 0 92px; }
+  .axes .eyebrow { color: var(--gold-ink); }
+  .axes .eyebrow::before { background: var(--gold-ink); }
+  .axes .cap-no { color: var(--gold-ink); }
+  .axis-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .axis-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--line-ink);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .axis-cover {
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    background: var(--green-900);
+    overflow: hidden;
+  }
+  .axis-cover img { width: 100%; height: 100%; object-fit: cover; }
+  .axis-body {
+    flex: 1;
+    padding: 22px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .axis-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .axis-mark { width: 34px; height: auto; flex: 0 0 auto; }
+  .axis-kicker {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    line-height: 1.3;
+  }
+  .axis-kicker .num {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+  }
+  .axis-title {
+    margin: 2px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(1.4rem, 6.2vw, 1.9rem);
+    line-height: 1.34;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .axis-place {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    color: var(--gold-ink);
+    border: 1px solid rgba(126, 98, 49, 0.45);
+    border-radius: 999px;
+    padding: 3px 9px;
+  }
+  .axis-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.12rem;
+    letter-spacing: 0.03em;
+    color: var(--gold-ink);
+  }
+  .axis-desc {
+    margin: 2px 0 0;
+    font-size: 14.5px;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    word-break: keep-all;
+  }
+  .spec-grid {
+    margin: 8px 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line-ink);
+    border-left: 1px solid var(--line-ink);
+  }
+  .spec-grid > div {
+    min-width: 0;
+    padding: 10px 12px;
+    border-right: 1px solid var(--line-ink);
+    border-bottom: 1px solid var(--line-ink);
+  }
+  .spec-grid dt {
+    font-weight: 500;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--gold-ink);
+    line-height: 1.3;
+  }
+  .spec-grid dd {
+    margin: 3px 0 0;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.005em;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .spec-note {
+    margin: 2px 0 0;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+    color: #6B776F;
+  }
+  .axis-link {
+    margin-top: auto;
+    padding-top: 16px;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--green-800);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(126, 98, 49, 0.5);
+    padding-bottom: 3px;
+  }
+  .axis-link:hover { border-bottom-color: var(--gold-ink); }
+  .axis-link:focus-visible { outline: 2px solid var(--green-800); outline-offset: 3px; }
+  .axis-link .arr { color: var(--gold-ink); }
+  .axis-link.on-dark { color: var(--cream); border-bottom-color: var(--gold-line); }
+  .axis-link.on-dark .arr { color: var(--gold); }
+  .axis-link.on-dark:hover { border-bottom-color: var(--gold); }
+  .axis-link.on-dark:focus-visible { outline-color: var(--gold); }
+
+  /* ---------- PAGE 1 · VISIT SUMMARY ---------- */
+  .visit {
+    background: linear-gradient(180deg, var(--green-900) 0%, #0A1F15 100%);
+    color: var(--cream);
+    padding: 84px 0 76px;
+  }
+  .visit-title {
+    margin: 18px 0 0;
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(1.9rem, 8vw, 3.5rem);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    color: var(--cream);
+  }
+  .visit-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+  .visit-card { border-top: 1px solid var(--line); padding-top: 22px; min-width: 0; }
+  .v-label {
+    margin: 0;
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .v-addr {
+    margin: 12px 0 0;
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(1.25rem, 5.4vw, 1.8rem);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    word-break: keep-all;
+  }
+  .v-walk {
+    margin: 14px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--sage);
+  }
+  .v-walk svg { flex: 0 0 auto; width: 15px; height: 15px; color: var(--gold); }
+  .v-walk b { color: var(--cream); font-weight: 500; }
+  .v-facts {
+    margin: 26px 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .v-facts > div {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 13px 14px 14px;
+    background: rgba(245, 242, 234, 0.025);
+  }
+  .v-facts dt { font-size: 12px; letter-spacing: 0.02em; color: var(--sage); }
+  .v-facts dd { margin: 8px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--cream); }
+  .visit-more { margin-top: 22px; }
+  .visit-channels { display: flex; flex-direction: column; min-width: 0; }
+  .channel {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 4px;
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--cream);
+    transition: background 0.2s ease;
+  }
+  .channel:last-of-type { border-bottom: 1px solid var(--line); }
+  .channel:hover { background: rgba(245, 242, 234, 0.04); }
+  .channel:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .ch-ico {
+    flex: 0 0 36px;
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold-line);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+  }
+  .ch-ico svg { width: 16px; height: 16px; }
+  .ch-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .ch-txt small {
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    line-height: 1.2;
+    color: var(--gold);
+  }
+  .ch-txt strong {
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+    color: var(--cream);
+    overflow-wrap: anywhere;
+  }
+  .ch-arrow { margin-left: auto; padding-left: 8px; color: var(--gold); font-size: 17px; line-height: 1; }
+  .visit-note {
+    margin: 16px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--sage-dim);
+    word-break: keep-all;
+  }
+
+  /* ---------- PAGE 2 · BOTTLING HERO ---------- */
+  .bhero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(110% 80% at 88% 8%, rgba(200, 168, 107, 0.15) 0%, rgba(200, 168, 107, 0) 50%),
+      radial-gradient(90% 70% at 0% 100%, rgba(27, 67, 49, 0.75) 0%, rgba(11, 36, 25, 0) 62%),
+      var(--green-900);
+    padding-top: 46px;
+  }
+  .bhero-wm {
+    position: absolute;
+    right: -70px;
+    top: 30px;
+    width: 280px;
+    height: auto;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+  .bhero-in {
+    position: relative;
+    z-index: 1;
+    padding-bottom: 48px;
+  }
+  .bhero-no {
+    margin: 20px 0 0;
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.26em;
+    color: var(--gold);
+  }
+  .bhero-no .num { font-family: var(--font-display); font-weight: 500; font-size: 18px; letter-spacing: 0.02em; }
+  .bhero-title {
+    margin: 10px 0 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.9rem, 15vw, 7rem);
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+  }
+  .bhero-title .or { color: var(--gold); font-weight: 400; }
+  .bhero-def {
+    margin: 18px 0 0;
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: clamp(1.05rem, 4.6vw, 1.4rem);
+    letter-spacing: -0.01em;
+    color: var(--cream);
+  }
+  .bhero-line {
+    margin: 12px 0 0;
+    font-family: var(--font-cond);
+    font-weight: 500;
+    font-size: 14.5px;
+    letter-spacing: 0.14em;
+    color: var(--sage);
+  }
+
+  /* ---------- PAGE 2 · SPEC & TASTING ---------- */
+  .bspec {
+    background: var(--green-900);
+    padding: 72px 0 88px;
+    border-top: 1px solid var(--line);
+  }
+  .bspec-grid {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .panel {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 22px 20px 24px;
+    background: rgba(245, 242, 234, 0.025);
+  }
+  .spec-table { margin: 14px 0 0; }
+  .spec-table > div {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  .spec-table > div:last-child { border-bottom: 1px solid var(--line); }
+  .spec-table dt {
+    font-size: 12.5px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    color: var(--sage);
+  }
+  .spec-table dd {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--cream);
+    overflow-wrap: anywhere;
+  }
+  .taste-lead {
+    margin: 16px 0 0;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.72;
+    letter-spacing: -0.005em;
+    color: var(--cream);
+    word-break: keep-all;
+  }
+  .taste-list { margin: 16px 0 0; }
+  .taste-list > div {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  .taste-list > div:last-child { border-bottom: 1px solid var(--line); }
+  .taste-list dt {
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 12.5px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+  }
+  .taste-list dd { margin: 0; font-size: 14px; color: var(--cream); }
+  .taste-quote {
+    margin: 18px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--sage);
+    word-break: keep-all;
+  }
+  .taste-quote cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+  }
+
+  /* ---------- PAGE 2 · WHY THIS CASK (cream) ---------- */
+  .why { background: var(--cream); color: var(--ink); padding: 84px 0 92px; }
+  .why .eyebrow { color: var(--gold-ink); }
+  .why .eyebrow::before { background: var(--gold-ink); }
+  .why-grid {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+  }
+  .why-media { min-width: 0; }
+  .why-media .plate { padding: 12px; box-shadow: 0 18px 44px rgba(11, 36, 25, 0.18); }
+  .why-cap {
+    margin: 14px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    padding: 0 2px;
+  }
+  .why-cap .cap-no { color: var(--gold-ink); }
+  .why-cap .cap-ko { color: var(--ink-soft); }
+  .why .cap-title { color: var(--ink); }
+  .why-body { min-width: 0; }
+  .why-body .para {
+    margin: 14px 0 0;
+    font-size: 14.5px;
+    line-height: 1.82;
+    color: var(--ink-soft);
+    word-break: keep-all;
+  }
+  .pullquote {
+    margin: 24px 0 4px;
+    padding: 4px 0 4px 16px;
+    border-left: 2px solid var(--gold);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: clamp(1.15rem, 5vw, 1.5rem);
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .pullquote cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+    color: var(--gold-ink);
+  }
+
+  /* ---------- PAGE 2 · ARCHIVE TIMELINE ---------- */
+  .timeline-sec { background: var(--green-900); padding: 84px 0 92px; }
+  .timeline {
+    list-style: none;
+    margin: 44px 0 0;
+    padding: 0;
+    position: relative;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--gold-line), rgba(200, 168, 107, 0.12));
+  }
+  .tl-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 31px minmax(0, 1fr);
+    column-gap: 16px;
+    padding-bottom: 42px;
+  }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-marker { grid-column: 1; padding-top: 2px; }
+  .tl-marker span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: var(--green-900);
+    color: var(--gold);
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+  }
+  .tl-content { grid-column: 2; min-width: 0; }
+  .tl-figure { margin: 0 0 14px; max-width: 220px; }
+  .tl-body { min-width: 0; }
+  .tl-kicker {
+    margin: 0;
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+  }
+  .tl-title {
+    margin: 8px 0 0;
+    font-weight: 300;
+    font-size: clamp(1.22rem, 5.2vw, 1.5rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+  }
+  .tl-text {
+    margin: 10px 0 0;
+    font-size: 14px;
+    line-height: 1.78;
+    color: var(--sage);
+    word-break: keep-all;
+  }
+  .tl-meta {
+    margin: 12px 0 0;
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+    color: var(--sage-dim);
+  }
+
+  /* ---------- PAGE 2 · NEXT BOTTLING & CTA ---------- */
+  .next-sec {
+    background: linear-gradient(180deg, #0A1F15 0%, var(--green-950) 100%);
+    padding: 84px 0 92px;
+    border-top: 1px solid var(--line);
+  }
+  .next-card {
+    margin-top: 34px;
+    border: 1px dashed var(--gold-line);
+    border-radius: 3px;
+    padding: 30px 22px 28px;
+    background: rgba(200, 168, 107, 0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+  }
+  .next-badge {
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.24em;
+    color: #0B2419;
+    background: var(--gold);
+    padding: 5px 10px 4px;
+    border-radius: 2px;
+  }
+  .next-no {
+    margin: 4px 0 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.2rem, 11vw, 4.2rem);
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: var(--cream);
+  }
+  .next-desc {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.78;
+    color: var(--sage);
+    max-width: 46ch;
+    word-break: keep-all;
+  }
+  .next-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin-top: 2px;
+  }
+  .next-foot .note-dim { margin: 0; }
+  .next-link { margin-top: 10px; }
+  .page-cta {
+    margin-top: 62px;
+    padding-top: 34px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .page-cta .title-ko { margin: 0; }
+  .page-cta .btn-gold { margin-top: 4px; }
+
+  /* ---------- PAGE 3 · VISIT HERO & CALLOUT ---------- */
+  .vhero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(110% 85% at 90% 0%, rgba(200, 168, 107, 0.13) 0%, rgba(200, 168, 107, 0) 50%),
+      var(--green-900);
+    padding: 50px 0 30px;
+  }
+  .vhero .visit-title { margin-top: 16px; }
+  .vhero-sub {
+    margin: 14px 0 0;
+    font-size: clamp(0.98rem, 4.1vw, 1.15rem);
+    font-weight: 300;
+    line-height: 1.65;
+    color: #C7D3C9;
+    word-break: keep-all;
+  }
+  .callout-wrap { background: var(--green-900); padding: 14px 0 10px; }
+  .callout {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    background:
+      linear-gradient(120deg, rgba(200, 168, 107, 0.18) 0%, rgba(200, 168, 107, 0.05) 55%, rgba(200, 168, 107, 0.1) 100%);
+    padding: 26px 22px 24px 26px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    min-width: 0;
+  }
+  .callout::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--gold);
+  }
+  .callout-label {
+    margin: 0;
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: var(--gold);
+  }
+  .callout-big {
+    margin: 10px 0 0;
+    font-weight: 300;
+    font-size: clamp(1.75rem, 7.8vw, 2.9rem);
+    line-height: 1.24;
+    letter-spacing: -0.025em;
+    color: var(--cream);
+  }
+  .callout-big strong { font-weight: 600; color: var(--gold); }
+  .callout-sub {
+    margin: 8px 0 0;
+    font-size: clamp(1rem, 4.2vw, 1.16rem);
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--cream);
+    word-break: keep-all;
+  }
+  .callout-warn { margin: 16px 0 0; }
+  .callout-warn span {
+    display: inline-block;
+    background: var(--gold);
+    color: #0B2419;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    padding: 7px 12px 6px;
+    border-radius: 2px;
+  }
+
+  /* ---------- PAGE 3 · INFO CARDS ---------- */
+  .vinfo { background: var(--green-900); padding: 62px 0 80px; }
+  .info-grid {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .info-card {
+    position: relative;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 22px 20px 24px;
+    background: rgba(245, 242, 234, 0.025);
+  }
+  .info-no {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: rgba(200, 168, 107, 0.4);
+  }
+  .info-title {
+    margin: 8px 0 0;
+    font-weight: 300;
+    font-size: clamp(1.4rem, 5.8vw, 1.7rem);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+  }
+  .info-lead {
+    margin: 14px 0 0;
+    font-size: 15.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--gold);
+  }
+  .info-text {
+    margin: 10px 0 0;
+    font-size: 14px;
+    line-height: 1.78;
+    color: var(--sage);
+    word-break: keep-all;
+  }
+  .info-list {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .info-list li {
+    position: relative;
+    padding-left: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--cream);
+  }
+  .info-list li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0.62em;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .info-rows { list-style: none; margin: 16px 0 0; padding: 0; }
+  .info-rows > li, .info-rows > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .info-rows > li:last-child, .info-rows > div:last-child { border-bottom: 1px solid var(--line); }
+  .info-rows dt, .info-rows li > span:first-child { color: var(--sage); flex: 0 0 auto; }
+  .info-rows dd { margin: 0; color: var(--cream); text-align: right; }
+  .info-rows a {
+    color: var(--cream);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold-line);
+    padding-bottom: 2px;
+    overflow-wrap: anywhere;
+  }
+  .info-rows a:hover { border-bottom-color: var(--gold); }
+  .info-card .axis-link { margin-top: 18px; padding-top: 0; }
+
+  /* ---------- PAGE 3 · GALLERY PLACEHOLDERS ---------- */
+  .gallery-sec {
+    background: linear-gradient(180deg, var(--green-900) 0%, #0A1F15 100%);
+    padding: 62px 0 80px;
+    border-top: 1px solid var(--line);
+  }
+  .gal-grid {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .gal-item { margin: 0; min-width: 0; }
+  .gal-photo {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 3px;
+    border: 1px solid var(--gold-line);
+    background: var(--green-800);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+  }
+  .gal-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .gal-no {
+    position: absolute;
+    top: 14px; left: 16px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.35rem;
+    line-height: 1;
+    color: rgba(200, 168, 107, 0.5);
+  }
+  .gal-photo .gal-no {
+    color: var(--cream);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+  }
+  .gal-cap {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    padding: 0 2px;
+  }
+  .gal-title {
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    color: var(--cream);
+  }
+  .gal-ko { font-size: 12.5px; color: var(--sage-dim); letter-spacing: 0.01em; }
+
+  /* ---------- PAGE 3 · RESERVATION ---------- */
+  .reserve-sec {
+    background: var(--green-950);
+    border-top: 1px solid var(--line);
+    padding: 68px 0 76px;
+  }
+  .reserve-in { display: flex; flex-direction: column; align-items: flex-start; }
+  .reserve-in .lead { max-width: 54ch; }
+  .reserve-cta {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 22px;
+  }
+  .reserve-in .cta-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+  /* ---------- Footer ---------- */
+  .foot {
+    background: var(--green-950);
+    border-top: 1px solid var(--line);
+    padding: 34px 0 calc(30px + env(safe-area-inset-bottom));
+  }
+  .foot-top { display: flex; flex-direction: column; gap: 22px; }
+  .foot-brand { display: flex; align-items: flex-start; gap: 14px; min-width: 0; }
+  .foot-mark { width: 30px; height: auto; flex: 0 0 auto; margin-top: 2px; }
+  .foot-logo {
+    margin: 0;
+    font-weight: 600;
+    font-size: 13.5px;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    color: var(--cream);
+  }
+  .foot-copy {
+    margin: 6px 0 0;
+    font-size: 11.5px;
+    line-height: 1.7;
+    letter-spacing: 0.02em;
+    color: var(--sage-dim);
+  }
+  .foot-copy a {
+    color: var(--sage);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold-line);
+    padding-bottom: 1px;
+  }
+  .foot-copy a:hover { border-bottom-color: var(--gold); }
+  .foot-tabs { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .foot-tabs a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--cream);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+  .foot-tabs a span {
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+  }
+  .foot-tabs a:hover { border-bottom-color: var(--gold); }
+  .foot-tabs a:focus-visible, .foot-copy a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .foot-bottom {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .foot-tag {
+    margin: 0;
+    font-family: var(--font-cond);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: var(--gold);
+  }
+
+  /* ---------- Reveal on scroll & page change ---------- */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js [data-reveal].in { opacity: 1; transform: none; }
+  @keyframes pageIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .page { animation: pageIn 0.4s ease both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero-anim > * { animation: none; }
+    .scroll-hint i { animation: none; }
+    .page { animation: none; }
+    .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---------- Wider screens (data-wide) ---------- */
+  @media (min-width: 640px) {
+    .wrap { padding-left: 32px; padding-right: 32px; }
+    section[id], article[id], div[id], #top { scroll-margin-top: 76px; }
+    .stat { padding: 4px 26px; }
+    .stat-label { font-size: 13px; }
+    .numbers-note { font-size: 14px; }
+    .gal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 820px) {
+    .topbar-in {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      height: 68px;
+      padding-top: 0;
+    }
+    .brand { padding: 0; justify-self: start; }
+    .brand-mark { height: 30px; }
+    .brand-word { font-size: 16px; }
+    .tabs {
+      display: flex;
+      justify-self: end;
+      align-items: center;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      border-top: 0;
+    }
+    .tab {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 7px;
+      padding: 10px 12px;
+    }
+    .tab::after { left: 12px; right: 12px; bottom: 4px; height: 1px; }
+    .tab-ko { font-size: 14px; }
+    .tab-en { font-size: 11px; }
+    .hero { min-height: min(calc(100svh - 68px), 880px); }
+    .hero-mark {
+      right: 3%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(40vw, 480px);
+    }
+    .hero-in { padding-top: 96px; padding-bottom: 56px; }
+    .hero-cta { margin-top: 44px; }
+    .btn-gold { font-size: 16px; padding: 17px 26px 17px 28px; }
+    .numbers-in { padding-top: 56px; padding-bottom: 52px; }
+    .stat { padding: 6px 48px; gap: 16px; }
+    .stat-label { font-size: 13.5px; }
+    .story { padding: 128px 0 136px; }
+    .philosophy {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      grid-template-areas: "quote mark" "keys mark";
+      column-gap: 64px;
+      row-gap: 40px;
+      align-items: center;
+      margin-top: 72px;
+    }
+    .quote { grid-area: quote; }
+    .philosophy-mark { grid-area: mark; }
+    .philosophy-mark .mark { width: min(300px, 24vw); }
+    .philosophy-keys { grid-area: keys; }
+    .k-name { font-size: 15px; }
+    .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; margin-top: 84px; }
+    .cap-title { font-size: 1.08rem; }
+    .cap-ko { font-size: 13px; }
+    .axes { padding: 128px 0 136px; }
+    .axis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; margin-top: 56px; }
+    .axis-body { padding: 28px 28px 30px; gap: 12px; }
+    .axis-desc { font-size: 15px; }
+    .spec-grid dd { font-size: 14.5px; }
+    .visit { padding: 128px 0 96px; }
+    .visit-grid { grid-template-columns: 1.08fr 0.92fr; gap: 64px; margin-top: 60px; }
+    .visit-card { padding-top: 24px; }
+    .visit-channels { padding-top: 24px; }
+    .bhero { padding-top: 76px; }
+    .bhero-wm { right: 4%; top: 50%; transform: translateY(-50%); width: min(36vw, 420px); }
+    .bhero-in { padding-bottom: 76px; }
+    .bhero-title { font-size: clamp(4.2rem, 8.6vw, 7.2rem); }
+    .bspec { padding: 96px 0 110px; }
+    .bspec-grid { grid-template-columns: 1.04fr 0.96fr; gap: 30px; margin-top: 48px; }
+    .panel { padding: 28px 28px 30px; }
+    .why { padding: 128px 0 136px; }
+    .why-grid { grid-template-columns: 0.8fr 1.2fr; gap: 60px; margin-top: 48px; align-items: center; }
+    .why-body .para { font-size: 15px; }
+    .timeline-sec { padding: 128px 0 136px; }
+    .timeline { margin-top: 58px; }
+    .tl-item { grid-template-columns: 41px minmax(0, 1fr); column-gap: 28px; padding-bottom: 52px; }
+    .timeline::before { left: 20px; }
+    .tl-marker span { width: 41px; height: 41px; font-size: 14px; }
+    .tl-content {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      column-gap: 34px;
+      align-items: center;
+    }
+    .tl-figure { margin: 0; max-width: none; }
+    .next-sec { padding: 110px 0 120px; }
+    .next-card { padding: 44px 44px 40px; margin-top: 44px; }
+    .page-cta {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px 28px;
+      margin-top: 72px;
+    }
+    .page-cta .btn-gold { margin-top: 0; }
+    .vhero { padding: 76px 0 40px; }
+    .callout { padding: 36px 40px 34px 44px; }
+    .vinfo { padding: 80px 0 96px; }
+    .info-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .gallery-sec { padding: 80px 0 96px; }
+    .reserve-sec { padding: 84px 0 92px; }
+    .foot { padding-top: 44px; padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+    .foot-top { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 32px; }
+    .foot-bottom { flex-direction: row; justify-content: space-between; align-items: center; gap: 24px; }
+    .foot-copy { font-size: 12px; }
+  }
+  @media (min-width: 1100px) {
+    .wrap { padding-left: 48px; padding-right: 48px; }
+    .hero h1 { font-size: clamp(3.6rem, 6.2vw, 5.2rem); }
+    .tabs { gap: 10px; }
+    .tab { padding: 10px 16px; }
+    .tab::after { left: 16px; right: 16px; }
+  }
+
+  /* ---------- PAGE 3 · RESERVATION INQUIRY FORM ---------- */
+  .res-form {
+    margin-top: 28px;
+    padding: 24px 20px;
+    border: 1px solid var(--gold-line);
+    border-radius: 3px;
+    background: rgba(11, 36, 25, 0.72);
+    text-align: left;
+  }
+  .res-form-note {
+    margin: 0 0 18px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--sage);
+    word-break: keep-all;
+  }
+  .res-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .res-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .res-field.full { grid-column: 1 / -1; }
+  .res-label {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .res-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid rgba(200, 168, 107, 0.35);
+    border-radius: 2px;
+    background: rgba(7, 23, 16, 0.78);
+    color: var(--cream);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 300;
+  }
+  .res-input:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+  .res-actions {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+  }
+  .res-submit {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .res-preview {
+    margin-top: 18px;
+    padding: 16px 16px;
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+    background: rgba(200, 168, 107, 0.1);
+    color: var(--cream);
+    font-size: 13.5px;
+    line-height: 1.7;
+    word-break: keep-all;
+  }
+  .res-preview strong { color: var(--gold); font-weight: 500; }
+  @media (min-width: 720px) {
+    .res-form { padding: 28px 26px; }
+    .res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar" id="siteHeader">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#home" data-page-link="home" aria-label="APSUN — 홈으로">
+      <img class="brand-mark" src="logo-bar-cream.png" alt="" aria-hidden="true">
+      <span class="brand-word">APSUN</span>
+      <span class="brand-ko">앞선</span>
+    </a>
+    <nav class="tabs" aria-label="페이지 메뉴">
+      <a class="tab" href="#home" data-page-link="home" data-tab="home">
+        <span class="tab-en">HOME</span><span class="tab-ko">홈</span>
+      </a>
+      <a class="tab" href="#bottlings" data-page-link="bottlings" data-tab="bottlings">
+        <span class="tab-en">BOTTLINGS</span><span class="tab-ko">독병 아카이브</span>
+      </a>
+      <a class="tab" href="#visit" data-page-link="visit" data-tab="visit">
+        <span class="tab-en">VISIT</span><span class="tab-ko">김해 바 · 예약</span>
+      </a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+
+<main>
+
+  <!-- ============================================================
+       PAGE 1 · HOME
+       ============================================================ -->
+  <div class="page" data-page="home" id="page-home">
+
+    <!-- ① HERO -->
+    <section class="hero" id="top">
+      <img class="hero-mark" src="logo-apsun-gold.png" alt="" aria-hidden="true">
+
+      <div class="wrap hero-in hero-anim">
+        <p class="eyebrow">APSUN — A STEP AHEAD</p>
+        <h1>앞선 테이스팅룸 <span class="dot">·</span><br>피트의 성지</h1>
+        <p class="hero-sub">피트를 좋아한다면 결국 오게 되는 곳</p>
+        <div class="hero-cta">
+          <a class="btn-gold" href="#visit" data-page-link="visit">테이스팅룸 예약하기 <span class="arr" aria-hidden="true">→</span></a>
+          <a class="link-quiet" href="https://naver.me/5owBH7NF" target="_blank" rel="noopener">네이버지도에서 보기 ↗</a>
+        </div>
+        <p class="cta-note">100% 사전 예약제 · 최소 하루 전 예약 시 문을 엽니다.</p>
+      </div>
+
+      <div class="wrap hero-meta" aria-hidden="true">
+        <span>KIMHAE · GYEONGNAM</span>
+        <span class="scroll-hint"><i></i>SCROLL</span>
+      </div>
+    </section>
+
+    <!-- ② KEY NUMBERS -->
+    <section class="numbers" aria-label="핵심 숫자">
+      <div class="wrap numbers-in">
+        <div class="numbers-grid">
+          <div class="stat">
+            <span class="stat-num">100<span class="sym">+</span></span>
+            <span class="stat-label">라프로익 보유 보틀</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">80<span class="sym">~</span>90</span>
+            <span class="stat-label">한 통을 고르기까지 마신 샘플</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">185</span>
+            <span class="stat-label">첫 독립병입 총 병수</span>
+          </div>
+        </div>
+        <p class="numbers-note">숫자는 결과일 뿐, 기준은 취향입니다.</p>
+      </div>
+    </section>
+
+    <!-- ③ STORY & SYMBOL -->
+    <section class="story" id="story">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow">Brand Story · Chapter 01 — 02</p>
+          <h2 class="display">ONE PHILOSOPHY.<br>TWO IDENTITIES.</h2>
+          <p class="ko-sub">하나의 철학, 두 가지 정체성.</p>
+        </header>
+
+        <div class="philosophy">
+          <p class="quote" data-reveal>위스키를 나누던 하나의 공간에서,<br>위스키를 직접 선택하고 선보이는 하나의 브랜드로.</p>
+
+          <div class="philosophy-mark" data-reveal>
+            <img class="mark" src="logo-apsun-gold.png" alt="APSUN 심벌 — 보리의 결, 오크의 나뭇결, 위스키 한 방울이 이루는 A">
+          </div>
+
+          <div class="philosophy-keys" data-reveal>
+            <ol class="keys">
+              <li><span class="k-no">01</span><span class="k-name">보리의 결</span><span class="k-en">GRAIN</span></li>
+              <li><span class="k-no">02</span><span class="k-name">오크의 나뭇결</span><span class="k-en">OAK</span></li>
+              <li><span class="k-no">03</span><span class="k-name">위스키 한 방울</span><span class="k-en">DROP</span></li>
+            </ol>
+            <p class="keys-note">세 가지가 모여 하나의 <strong>A</strong>를 이루어, 우리의 새로운 시작을 상징합니다.</p>
+          </div>
+        </div>
+
+        <div class="chapters">
+          <figure class="chapter" data-reveal>
+            <div class="plate">
+              <img src="ch01.png" width="1080" height="1350" loading="lazy" alt="APSUN 챕터 01 — THE BEGINNING. 하나의 공간에서, 하나의 브랜드로.">
+            </div>
+            <figcaption>
+              <span class="cap-no">CHAPTER 01</span>
+              <span class="cap-title">THE BEGINNING.</span>
+              <span class="cap-ko">하나의 공간에서, 하나의 브랜드로.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="chapter" data-reveal>
+            <div class="plate">
+              <img src="ch02.png" width="1080" height="1350" loading="lazy" alt="APSUN 챕터 02 — NEW IDENTITY. 같은 철학, 새로운 정체성.">
+            </div>
+            <figcaption>
+              <span class="cap-no">CHAPTER 02</span>
+              <span class="cap-title">NEW IDENTITY.</span>
+              <span class="cap-ko">같은 철학, 새로운 정체성.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ④ TWO AXES (cream) -->
+    <section class="axes" id="identities">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow">Two Identities · Space &amp; Bottling</p>
+          <h2 class="title-ko">두 개의 축</h2>
+          <p class="lead">공간으로서의 앞선, 브랜드로서의 APSUN. 같은 철학이 두 가지 모습으로 이어집니다.</p>
+        </header>
+
+        <div class="axis-grid">
+          <article class="axis-card" id="axis-room" data-reveal>
+            <figure class="axis-cover">
+              <img src="ep01.jpg" width="1080" height="1350" loading="lazy" alt="라프로익 아카이브 EP.01 ONE PASSION — 100병이 넘는 라프로익, 하나의 열정">
+            </figure>
+            <div class="axis-body">
+              <div class="axis-top">
+                <p class="axis-kicker"><span class="num">01</span><span>·</span><span>Tasting Room</span></p>
+                <img class="axis-mark" src="logo-bar-dark.png" alt="" aria-hidden="true">
+              </div>
+              <h3 class="axis-title">앞선 테이스팅룸 <span class="axis-place">김해</span></h3>
+              <p class="axis-desc">라프로익 100병이 넘는 피트 위스키의 성지, 김해의 테이스팅룸. 오늘 마실 한 잔을 고르는 일부터 시작합니다.</p>
+              <a class="axis-link" href="#visit" data-page-link="visit">Visit 안내 <span class="arr" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="axis-card" id="bottling" data-reveal>
+            <figure class="axis-cover">
+              <img src="ep09.jpg" width="1080" height="1350" loading="lazy" alt="라프로익 아카이브 EP.09 OUR OWN LAPHROAIG — APSUN 첫 독립병입 Love or Love">
+            </figure>
+            <div class="axis-body">
+              <p class="axis-kicker"><span class="num">02</span><span>·</span><span>Independent Bottling</span></p>
+              <h3 class="axis-title">APSUN 독립병입</h3>
+              <p class="axis-name">Love or Love</p>
+              <p class="axis-desc">약 80~90종의 샘플을 경험하고 고른 캐스크. APSUN의 첫 번째 독립병입입니다.</p>
+              <dl class="spec-grid">
+                <div><dt>첫 병입</dt><dd>라프로익 12Y · 2013–2026</dd></div>
+                <div><dt>캐스크</dt><dd>PX Hogshead #6532</dd></div>
+                <div><dt>도수</dt><dd>52.4% ABV</dd></div>
+                <div><dt>병 수</dt><dd>185병</dd></div>
+              </dl>
+              <p class="spec-note">700ml · 비냉각 여과 · 자연색</p>
+              <a class="axis-link" href="#bottlings" data-page-link="bottlings">독병 아카이브 자세히 보기 <span class="arr" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑤ VISIT SUMMARY -->
+    <section class="visit" id="visit-summary">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow">Visit · Kimhae</p>
+          <h2 class="visit-title">김해, 앞선에서 한 잔.</h2>
+        </header>
+
+        <div class="visit-grid">
+          <div class="visit-card" data-reveal>
+            <p class="v-label">ADDRESS</p>
+            <p class="v-addr">경남 김해시 내외중앙로 27, 1층</p>
+            <p class="v-walk">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 1 0-13 0c0 5.4 6.5 11 6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>
+              <span>수로왕릉역 1번 출구 <b>721m</b></span>
+            </p>
+            <dl class="v-facts">
+              <div><dt>운영 방식</dt><dd>100% 사전 예약제 · 최소 하루 전 예약 시 오픈</dd></div>
+              <div><dt>주차</dt><dd>건물 지하 주차장(유료) · 맞은편 도로변 공영주차장 또는 거북공원 주차장 권장</dd></div>
+            </dl>
+            <p class="visit-more">
+              <a class="link-quiet" href="#visit" data-page-link="visit">김해 바 · 예약 안내 보기 <span class="arr" aria-hidden="true">→</span></a>
+            </p>
+          </div>
+
+          <div class="visit-channels" data-reveal>
+            <a class="channel" href="https://www.instagram.com/apsun_2025.12/" target="_blank" rel="noopener">
+              <span class="ch-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <span class="ch-txt"><small>INSTAGRAM</small><strong>@apsun_2025.12</strong></span>
+              <span class="ch-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="channel" href="https://naver.me/5owBH7NF" target="_blank" rel="noopener">
+              <span class="ch-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 1 0-13 0c0 5.4 6.5 11 6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>
+              </span>
+              <span class="ch-txt"><small>NAVER MAP</small><strong>네이버지도에서 보기</strong></span>
+              <span class="ch-arrow" aria-hidden="true">↗</span>
+            </a>
+            <p class="visit-note">전화 예약: 010-4594-3364 · 상세 안내는 김해 바 · 예약 탭에서 보실 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /PAGE 1 · HOME -->
+
+  <!-- ============================================================
+       PAGE 2 · INDEPENDENT BOTTLING ARCHIVE
+       ============================================================ -->
+  <div class="page" data-page="bottlings" id="page-bottlings" hidden>
+
+    <!-- HERO -->
+    <section class="bhero">
+      <img class="bhero-wm" src="logo-apsun-cream.png" alt="" aria-hidden="true">
+      <div class="wrap bhero-in hero-anim">
+        <p class="eyebrow">Independent Bottling · APSUN #01</p>
+        <p class="bhero-no">APSUN <span class="num">#01</span></p>
+        <h1 class="bhero-title">Love <span class="or">or</span> Love</h1>
+        <p class="bhero-def">APSUN의 첫 번째 독립병입</p>
+        <p class="bhero-line">Laphroaig 12 Years Old · 2013–2026 · PX Hogshead #6532 · 52.4% · 700ml · 185병</p>
+        <div class="hero-cta">
+          <a class="btn-gold" href="https://www.instagram.com/apsun_2025.12/" target="_blank" rel="noopener">입고 · 구매 문의 <span class="arr" aria-hidden="true">→</span></a>
+          <a class="link-quiet" href="#spec">스펙 · 테이스팅 노트 보기 ↓</a>
+        </div>
+        <p class="cta-note">80~90종의 샘플을 마시고 고른, APSUN의 첫 번째 독립병입.</p>
+      </div>
+      <div class="wrap hero-meta" aria-hidden="true">
+        <span>FIRST RELEASE · LAPHROAIG</span>
+        <span>APSUN — A STEP AHEAD</span>
+      </div>
+    </section>
+
+    <!-- SPEC + TASTING NOTE -->
+    <section class="bspec" id="spec">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow">01 · The Bottling</p>
+          <h2 class="title-ko on-dark">APSUN #01 — Laphroaig 12Y PX Cask #6532<br>Love or Love</h2>
+          <p class="lead on-dark">라프로익 원액과 PX 혹스헤드가 만났을 때의 조화를 중심으로 고른 캐스크입니다. 캐스크가 원액의 개성을 덮지 않고 살리는 조합을 찾았습니다.</p>
+        </header>
+
+        <div class="bspec-grid">
+          <div class="panel" data-reveal>
+            <p class="v-label">SPECIFICATION</p>
+            <dl class="spec-table">
+              <div><dt>이름</dt><dd>APSUN #01 — Love or Love</dd></div>
+              <div><dt>증류소</dt><dd>Laphroaig (라프로익) — Distilled at Laphroaig Distillery</dd></div>
+              <div><dt>증류 · 병입</dt><dd>2013 – 2026 (12 Years Old)</dd></div>
+              <div><dt>캐스크</dt><dd>PX Hogshead #6532 (Cask no.6532)</dd></div>
+              <div><dt>도수</dt><dd>52.4% ABV</dd></div>
+              <div><dt>용량</dt><dd>700ml</dd></div>
+              <div><dt>병입수</dt><dd>185병 (one / 185)</dd></div>
+              <div><dt>여과 · 색</dt><dd>비냉각 여과(Non-chill filtered) · 자연색(Natural colour)</dd></div>
+              <div><dt>병입</dt><dd>APSUN (앞선)</dd></div>
+            </dl>
+            <p class="note-dim">라벨 표기 — Love or Love · Distilled at Laphroaig Distillery · 12 Years Old · Matured in PX Hogshead · Non chill filtered · Natural colour · Cask no.6532 · Distilled:2013 · Bottled:2026 · one / 185 · vol 700ml · alc 52.4%</p>
+          </div>
+
+          <div class="panel" data-reveal>
+            <p class="v-label">Tasting Note</p>
+            <p class="taste-lead">과하지 않은 스파이스, 피트와 쉐리의 조화, 안정적인 밸런스.</p>
+            <dl class="taste-list">
+              <div><dt>스파이스</dt><dd>과하지 않은 스파이스</dd></div>
+              <div><dt>피트 · 쉐리</dt><dd>피트와 쉐리의 조화</dd></div>
+              <div><dt>밸런스</dt><dd>안정적인 밸런스</dd></div>
+            </dl>
+            <p class="note-dim">EP.09 OUR OWN LAPHROAIG 캡션의 테이스팅 노트.</p>
+            <p class="taste-quote">“강렬한 개성을 사랑하되, 그것이 다른 풍미를 가리지 않는 위스키.”<cite>EP.08 THE BALANCE — THE LAPHROAIG ARCHIVE</cite></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY THIS CASK (cream) -->
+    <section class="why" id="why">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow">02 · Why This Cask</p>
+          <h2 class="title-ko">80~90종의 샘플 끝에,<br>한 통을 골랐습니다.</h2>
+          <p class="lead">80통을 마시고 고른 첫 번째 독립병입. APSUN #01 — Love or Love의 이야기.</p>
+        </header>
+
+        <div class="why-grid">
+          <div class="why-media" data-reveal>
+            <figure class="plate" style="margin:0;">
+              <img src="ep09.jpg" width="1080" height="1350" loading="lazy" alt="EP.09 OUR OWN LAPHROAIG — 오랜 취향이 첫 번째 선택이 되기까지. Love or Love 라벨">
+            </figure>
+            <p class="why-cap">
+              <span class="cap-no">EP.09</span>
+              <span class="cap-title">OUR OWN LAPHROAIG</span>
+              <span class="cap-ko">오랜 취향이 첫 번째 선택이 되기까지.</span>
+            </p>
+          </div>
+
+          <div class="why-body" data-reveal>
+            <p class="para" style="margin-top:0;">첫 번째 캐스크를 정하기까지 약 80~90종의 샘플을 경험했습니다. 혼자 정하지 않고, 위스키를 사랑하는 친구들과 의견을 나눴습니다.</p>
+            <p class="para">기준은 육각형이었습니다. 향과 풍미, 바디와 피니시, 캐스크와 원액의 조화, 그리고 전체적인 균형. 어느 한 요소만 뛰어난 것보다 각각의 요소가 조화를 이루는 위스키를 좋아합니다.</p>
+            <blockquote class="pullquote">
+              “아, 여리여리한데 빈틈이 없네.”
+              <cite>C. Dully 1993, 31년을 기록하며 — EP.04 THE ART OF TIME</cite>
+            </blockquote>
+            <p class="para">APSUN의 첫 병입도 같은 기준으로 골랐습니다. PX 혹스헤드와 라프로익 원액이 만났을 때, 캐스크가 원액의 개성을 덮지 않고 살리는 조합. 캐스크가 만드는 풍미 안에서 라프로익다운 원액의 개성을 만나는 것, 그게 앞선이 위스키를 고르는 방식입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHIVE STORY TIMELINE -->
+    <section class="timeline-sec" id="archive">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow">The Laphroaig Archive · Story Timeline</p>
+          <h2 class="display small">FOUR RECORDS.<br>ONE PASSION.</h2>
+          <p class="ko-sub">라프로익 아카이브 — 네 개의 기록</p>
+          <p class="lead on-dark">100병이 넘는 라프로익을 모으고, 하나의 브랜드가 되기까지의 기록입니다.</p>
+        </header>
+
+        <ol class="timeline">
+          <li class="tl-item" data-reveal>
+            <div class="tl-marker" aria-hidden="true"><span>01</span></div>
+            <div class="tl-content">
+              <figure class="tl-figure">
+                <div class="plate dark">
+                  <img src="ep01.jpg" width="1080" height="1350" loading="lazy" alt="EP.01 ONE PASSION — 100병이 넘는 라프로익, 하나의 열정">
+                </div>
+              </figure>
+              <div class="tl-body">
+                <p class="tl-kicker">EP.01 · ONE PASSION</p>
+                <h3 class="tl-title">100병이 넘는 라프로익, 하나의 열정.</h3>
+                <p class="tl-text">처음부터 숫자를 목표로 모은 것은 아니었습니다. 좋아했고, 궁금했고, 같은 증류소가 얼마나 다양한 모습을 보여줄 수 있는지 알고 싶었습니다.</p>
+                <p class="tl-meta">THE LAPHROAIG ARCHIVE · EP.01</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item" data-reveal>
+            <div class="tl-marker" aria-hidden="true"><span>02</span></div>
+            <div class="tl-content">
+              <figure class="tl-figure">
+                <div class="plate">
+                  <img src="ch01.png" width="1080" height="1350" loading="lazy" alt="APSUN 챕터 01 — THE BEGINNING. 하나의 공간에서, 하나의 브랜드로.">
+                </div>
+              </figure>
+              <div class="tl-body">
+                <p class="tl-kicker">CHAPTER 01 · THE BEGINNING</p>
+                <h3 class="tl-title">하나의 공간에서, 하나의 브랜드로.</h3>
+                <p class="tl-text">작은 위스키 바 '앞선'에서 시작해, 위스키를 직접 선택하고 선보이는 하나의 브랜드로. 모습은 새로워졌지만 위스키를 향한 마음은 변하지 않았습니다.</p>
+                <p class="tl-meta">@apsun_2025.12 · 2026.12.13</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item" data-reveal>
+            <div class="tl-marker" aria-hidden="true"><span>03</span></div>
+            <div class="tl-content">
+              <figure class="tl-figure">
+                <div class="plate">
+                  <img src="ch02.png" width="1080" height="1350" loading="lazy" alt="APSUN 챕터 02 — NEW IDENTITY. 같은 철학, 새로운 정체성.">
+                </div>
+              </figure>
+              <div class="tl-body">
+                <p class="tl-kicker">CHAPTER 02 · NEW IDENTITY</p>
+                <h3 class="tl-title">같은 철학, 새로운 정체성.</h3>
+                <p class="tl-text">보리의 결, 오크의 나뭇결, 위스키 한 방울. 세 가지가 모여 하나의 A를 이루며, '앞선'이라는 이름의 새로운 시작을 상징합니다.</p>
+                <p class="tl-meta">@apsun_2025.12 · 2026.12.14</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item" data-reveal>
+            <div class="tl-marker" aria-hidden="true"><span>04</span></div>
+            <div class="tl-content">
+              <figure class="tl-figure">
+                <div class="plate dark">
+                  <img src="ep09.jpg" width="1080" height="1350" loading="lazy" alt="EP.09 OUR OWN LAPHROAIG — 오랜 취향이 첫 번째 선택이 되기까지">
+                </div>
+              </figure>
+              <div class="tl-body">
+                <p class="tl-kicker">EP.09 · OUR OWN LAPHROAIG</p>
+                <h3 class="tl-title">오랜 취향이 첫 번째 선택이 되기까지.</h3>
+                <p class="tl-text">80~90종의 샘플을 경험한 기록이 APSUN의 첫 번째 독립병입으로 이어졌습니다. Love or Love — PX Hogshead #6532.</p>
+                <p class="tl-meta">THE LAPHROAIG ARCHIVE · EP.09</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- NEXT BOTTLING + PAGE CTA -->
+    <section class="next-sec" id="next">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow">Next Bottling</p>
+          <h2 class="title-ko on-dark">다음 독립병입을<br>준비하고 있습니다.</h2>
+        </header>
+
+        <article class="next-card" data-reveal>
+          <span class="next-badge">COMING SOON</span>
+          <p class="next-no">APSUN #02</p>
+          <p class="next-desc">두 번째 캐스크는 공개 전입니다. 병입과 입고 소식이 준비되는 대로 가장 먼저 알려 드립니다.</p>
+          <p class="next-foot"><span class="note-dim">입고 알림 신청 채널 준비 중</span></p>
+          <a class="link-quiet next-link" href="https://www.instagram.com/apsun_2025.12/" target="_blank" rel="noopener">다음 병입 소식 문의하기 →</a>
+        </article>
+
+        <div class="page-cta" data-reveal>
+          <div>
+            <p class="eyebrow">Visit · Kimhae</p>
+            <h2 class="title-ko on-dark">직접 한 잔, 김해 앞선에서.</h2>
+          </div>
+          <a class="btn-gold" href="#visit" data-page-link="visit">테이스팅룸 예약하기 <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /PAGE 2 · BOTTLINGS -->
+
+  <!-- ============================================================
+       PAGE 3 · VISIT & RESERVATION
+       ============================================================ -->
+  <div class="page" data-page="visit" id="page-visit" hidden>
+
+    <!-- HERO -->
+    <section class="vhero">
+      <div class="wrap hero-anim">
+        <p class="eyebrow">Visit · Kimhae</p>
+        <h1 class="visit-title">김해, 앞선에서 한 잔.</h1>
+        <p class="vhero-sub">피트를 좋아한다면 결국 오게 되는 곳. 경남 김해, 앞선 테이스팅룸.</p>
+      </div>
+    </section>
+
+    <!-- 강조 콜아웃: 100% 사전 예약제 -->
+    <section class="callout-wrap" aria-label="예약제 안내">
+      <div class="wrap">
+        <div class="callout" role="note" data-reveal>
+          <p class="callout-label">RESERVATION ONLY · 사전 예약제</p>
+          <p class="callout-big"><strong>100%</strong> 사전 예약제</p>
+          <p class="callout-sub">최소 하루 전(1일 전) 예약 시 문을 엽니다.</p>
+          <p class="callout-warn"><span>당일 · 워크인 방문 불가</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 이용 안내 카드 -->
+    <section class="vinfo">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow">Information</p>
+          <h2 class="title-ko on-dark">이용 안내</h2>
+        </header>
+
+        <div class="info-grid">
+          <article class="info-card" data-reveal>
+            <p class="info-no" aria-hidden="true">01</p>
+            <p class="v-label">How It Works</p>
+            <h3 class="info-title">운영 방식</h3>
+            <p class="info-lead">100% 사전 예약제</p>
+            <p class="info-text">최소 하루 전(1일 전) 예약 시 문을 엽니다. 예약된 시간에 맞춰 자리를 준비하며, 요일별 운영·라스트 오더는 예약 시 함께 안내합니다.</p>
+            <ul class="info-list">
+              <li>당일 방문 · 워크인 불가</li>
+              <li>최소 하루 전 예약 필수</li>
+            </ul>
+          </article>
+
+          <article class="info-card" data-reveal>
+            <p class="info-no" aria-hidden="true">02</p>
+            <p class="v-label">Reservation</p>
+            <h3 class="info-title">예약 접수 방법</h3>
+            <p class="info-text">아래 예약 문의 폼, 전화 또는 인스타그램 DM으로 날짜·시간·인원을 알려 주세요.</p>
+            <ul class="info-rows">
+              <li><span>전화</span><span><a href="tel:010-4594-3364" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(200,168,107,.45)">010-4594-3364</a></span></li>
+              <li><span>인스타 DM</span><a href="https://www.instagram.com/apsun_2025.12/" target="_blank" rel="noopener">@apsun_2025.12 ↗</a></li>
+            </ul>
+            <p class="note-dim">온라인 폼 · 전화 · 인스타 DM으로 최소 하루 전 예약해 주세요.</p>
+          </article>
+
+          <article class="info-card" data-reveal>
+            <p class="info-no" aria-hidden="true">03</p>
+            <p class="v-label">Location</p>
+            <h3 class="info-title">위치</h3>
+            <p class="info-lead">경남 김해</p>
+            <p class="info-text">수로왕릉역 1번 출구 도보 약 10분(721m). 외동시장 끝, 오로라빌딩 1층.</p>
+            <dl class="info-rows">
+              <div><dt>상세 도로명</dt><dd>경남 김해시 내외중앙로 27, 1층 (외동)</dd></div>
+              <div><dt>주차</dt><dd>건물 내 지하 주차장(주차비 높음) · 맞은편 도로변 공영주차장 또는 거북공원 주차장 권장</dd></div>
+              <div><dt>정기 휴무</dt><dd>사전 예약 일정에 따라 유동 운영</dd></div>
+            </dl>
+            <a class="axis-link on-dark" href="https://naver.me/5owBH7NF" target="_blank" rel="noopener">네이버 지도로 보기 <span class="arr" aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 바 공간 사진 갤러리 -->
+    <section class="gallery-sec" id="gallery">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow">The Space</p>
+          <h2 class="title-ko on-dark">바 공간</h2>
+          <p class="lead on-dark">아치형 벽면과 우드 카운터, 라프로익으로 채운 백바와 시음 테이블. 김해 앞선의 공간입니다.</p>
+        </header>
+
+        <div class="gal-grid">
+          <figure class="gal-item" data-reveal>
+            <div class="gal-photo">
+              <img src="space-counter.jpg" width="1536" height="2048" loading="lazy" alt="앞선 바 카운터 — 아치형 벽면과 램프, 우드 카운터 테이블">
+              <span class="gal-no" aria-hidden="true">01</span>
+            </div>
+            <figcaption class="gal-cap">
+              <span class="cap-no">01</span>
+              <span class="gal-title">BAR COUNTER</span>
+              <span class="gal-ko">바 카운터</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gal-item" data-reveal>
+            <div class="gal-photo">
+              <img src="space-backbar.jpg" width="1536" height="2048" loading="lazy" alt="앞선 백바 진열장 — 라프로익과 카발란 솔리스트 보틀로 채운 선반">
+              <span class="gal-no" aria-hidden="true">02</span>
+            </div>
+            <figcaption class="gal-cap">
+              <span class="cap-no">02</span>
+              <span class="gal-title">LAPHROAIG 100+ BACKBAR</span>
+              <span class="gal-ko">라프로익 100병+ 백바</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gal-item" data-reveal>
+            <div class="gal-photo">
+              <img src="space-tasting.jpg" width="1536" height="2048" loading="lazy" alt="앞선 시음 테이블 — 클라이넬리쉬 20년과 스프링뱅크 25년 보틀, 샘플 병">
+              <span class="gal-no" aria-hidden="true">03</span>
+            </div>
+            <figcaption class="gal-cap">
+              <span class="cap-no">03</span>
+              <span class="gal-title">TASTING TABLE</span>
+              <span class="gal-ko">시음 테이블</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 예약 문의 CTA -->
+    <section class="reserve-sec" id="reserve">
+      <div class="wrap reserve-in" data-reveal>
+        <p class="eyebrow">Reservation</p>
+        <h2 class="title-ko on-dark">예약 문의</h2>
+        <p class="lead on-dark">최소 하루 전에 날짜와 시간, 인원을 알려 주세요. 예약된 시간에 맞춰 문을 열고 자리를 준비해 두겠습니다.</p>
+
+        <form class="res-form" id="reserveForm">
+          <p class="res-form-note">아래 양식으로 문의를 남기시면 담당자 메일(soma3364@gmail.com)로 바로 접수되어 확인 후 연락드립니다.</p>
+          <div class="res-grid">
+            <label class="res-field">
+              <span class="res-label">희망 날짜 (최소 하루 전)</span>
+              <input class="res-input" type="date" id="resDate" required>
+            </label>
+            <label class="res-field">
+              <span class="res-label">희망 시간</span>
+              <select class="res-input" id="resTime" required>
+                <option value="18:00">18:00</option>
+                <option value="19:00" selected>19:00</option>
+                <option value="20:00">20:00</option>
+                <option value="21:00">21:00</option>
+                <option value="22:00">22:00</option>
+                <option value="기타(메모 기재)">기타 (메모에 기재)</option>
+              </select>
+            </label>
+            <label class="res-field">
+              <span class="res-label">인원</span>
+              <select class="res-input" id="resGuests" required>
+                <option value="1명">1명</option>
+                <option value="2명" selected>2명</option>
+                <option value="3명">3명</option>
+                <option value="4명">4명</option>
+                <option value="5명 이상(메모 기재)">5명 이상 (메모에 기재)</option>
+              </select>
+            </label>
+            <label class="res-field">
+              <span class="res-label">성함</span>
+              <input class="res-input" type="text" id="resName" placeholder="홍길동" required>
+            </label>
+            <label class="res-field full">
+              <span class="res-label">연락처</span>
+              <input class="res-input" type="tel" id="resPhone" placeholder="010-0000-0000" required>
+            </label>
+            <label class="res-field full">
+              <span class="res-label">메모 (선택)</span>
+              <textarea class="res-input" id="resMemo" rows="2" placeholder="관심 있는 보틀이나 요청 사항이 있으면 적어 주세요."></textarea>
+            </label>
+          </div>
+          <div class="res-actions">
+            <button class="btn-gold res-submit" type="submit">예약 문의 남기기 <span class="arr" aria-hidden="true">→</span></button>
+          </div>
+          <div class="res-preview" id="reservePreview" hidden></div>
+        </form>
+
+        <div class="reserve-cta">
+          <a class="btn-gold" href="tel:010-4594-3364">예약 문의하기 <span class="arr" aria-hidden="true">→</span></a>
+          <a class="link-quiet" href="https://www.instagram.com/apsun_2025.12/" target="_blank" rel="noopener">인스타 DM @apsun_2025.12 ↗</a>
+          <a class="link-quiet" href="https://naver.me/5owBH7NF" target="_blank" rel="noopener">네이버 지도 ↗</a>
+        </div>
+        <p class="cta-note">전화 예약: 010-4594-3364 · 최소 하루 전 사전 예약 필수</p>
+      </div>
+    </section>
+
+  </div><!-- /PAGE 3 · VISIT -->
+
+</main>
+
+<!-- 공통 푸터 -->
+<footer class="foot">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <img class="foot-mark" src="logo-apsun-gold.png" alt="" aria-hidden="true">
+      <div>
+        <p class="foot-logo">APSUN · 앞선 테이스팅룸</p>
+        <p class="foot-copy">경남 김해시 내외중앙로 27, 1층</p>
+        <p class="foot-copy"><a href="https://www.instagram.com/apsun_2025.12/" target="_blank" rel="noopener">Instagram @apsun_2025.12</a> · <a href="https://naver.me/5owBH7NF" target="_blank" rel="noopener">네이버 지도</a></p>
+      </div>
+    </div>
+    <nav class="foot-tabs" aria-label="푸터 메뉴">
+      <a href="#home" data-page-link="home">홈 <span>HOME</span></a>
+      <a href="#bottlings" data-page-link="bottlings">독병 아카이브 <span>BOTTLINGS</span></a>
+      <a href="#visit" data-page-link="visit">김해 바 · 예약 <span>VISIT</span></a>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <p class="foot-copy" style="margin:0;">© 2026 APSUN. All rights reserved.</p>
+    <p class="foot-tag">FROM PASSION TO CREATION.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  document.documentElement.classList.add('js');
+
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var scrollBehavior = reduceMotion ? 'auto' : 'smooth';
+
+  /* ---------- Page switching (홈 / 독병 아카이브 / 김해 바 · 예약) ---------- */
+  var PAGE_NAMES = ['home', 'bottlings', 'visit'];
+  var PAGE_TITLES = {
+    home: 'APSUN · 앞선 테이스팅룸 — 김해 라프로익 테이스팅룸',
+    bottlings: 'APSUN · 독병 아카이브 — Love or Love',
+    visit: 'APSUN · 김해 바 방문 · 예약'
+  };
+  var pages = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
+  var pageLinks = Array.prototype.slice.call(document.querySelectorAll('[data-page-link]'));
+  var tabLinks = Array.prototype.slice.call(document.querySelectorAll('[data-tab]'));
+  var currentPage = 'home';
+
+  function normalizePage(name) {
+    return PAGE_NAMES.indexOf(name) !== -1 ? name : null;
+  }
+
+  function showPage(name, options) {
+    options = options || {};
+    var page = normalizePage(name) || 'home';
+
+    pages.forEach(function (p) {
+      p.hidden = p.getAttribute('data-page') !== page;
+    });
+    tabLinks.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === page;
+      t.classList.toggle('active', on);
+      if (on) t.setAttribute('aria-current', 'page');
+      else t.removeAttribute('aria-current');
+    });
+
+    currentPage = page;
+    document.title = PAGE_TITLES[page] || document.title;
+
+    if (!options.keepScroll) window.scrollTo(0, 0);
+
+    if (options.target) {
+      window.requestAnimationFrame(function () {
+        var el = document.getElementById(options.target);
+        if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+        updateProgress();
+      });
+    }
+
+    if (!options.skipHash && window.history && history.replaceState) {
+      try { history.replaceState(null, '', '#' + page); } catch (e) {}
+    }
+
+    window.requestAnimationFrame(updateProgress);
+  }
+
+  pageLinks.forEach(function (link) {
+    link.addEventListener('click', function (ev) {
+      var name = link.getAttribute('data-page-link');
+      if (!normalizePage(name)) return;
+      ev.preventDefault();
+      showPage(name, { target: link.getAttribute('data-target') || '' });
+    });
+  });
+
+  /* In-page anchor links scroll without touching the page hash */
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'), function (a) {
+    if (a.hasAttribute('data-page-link')) return;
+    a.addEventListener('click', function (ev) {
+      var id = a.getAttribute('href').slice(1);
+      var target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      ev.preventDefault();
+      target.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
+    });
+  });
+
+  window.addEventListener('hashchange', function () {
+    var h = normalizePage((window.location.hash || '').replace('#', ''));
+    if (h && h !== currentPage) showPage(h, { skipHash: true });
+  });
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  if (!('IntersectionObserver' in window) || reduceMotion) {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var revealObs = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
+    revealEls.forEach(function (el) { revealObs.observe(el); });
+  }
+
+  /* ---------- Thin gold progress line under the header ---------- */
+  var progressBar = document.querySelector('.progress span');
+  var ticking = false;
+  function updateProgress() {
+    ticking = false;
+    if (!progressBar) return;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var y = window.pageYOffset || doc.scrollTop || 0;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+  }
+  function requestProgress() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(updateProgress);
+  }
+  window.addEventListener('scroll', requestProgress, { passive: true });
+  window.addEventListener('resize', requestProgress);
+
+  /* ---------- Initial page ---------- */
+  var initial = normalizePage((window.location.hash || '').replace('#', '')) || 'home';
+  showPage(initial, { skipHash: true });
+
+  /* ---------- Reservation inquiry form → e-mail (FormSubmit) ---------- */
+  var reserveForm = document.getElementById('reserveForm');
+  var reservePreview = document.getElementById('reservePreview');
+  var resDateInput = document.getElementById('resDate');
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/soma3364@gmail.com';
+  var FORM_PHONE = '010-4594-3364';
+  var FORM_IG = '@apsun_2025.12';
+
+  function tomorrowValue() {
+    var tmr = new Date(Date.now() + 86400000);
+    var mm = String(tmr.getMonth() + 1).padStart(2, '0');
+    var dd = String(tmr.getDate()).padStart(2, '0');
+    return tmr.getFullYear() + '-' + mm + '-' + dd;
+  }
+  if (resDateInput && !resDateInput.value) resDateInput.value = tomorrowValue();
+
+  if (reserveForm && reservePreview) {
+    var resSubmit = reserveForm.querySelector('.res-submit');
+    var resSubmitHTML = resSubmit ? resSubmit.innerHTML : '';
+    var resBusy = false;
+
+    function renderPreview(headline, lines) {
+      reservePreview.textContent = '';
+      var title = document.createElement('strong');
+      title.textContent = headline;
+      reservePreview.appendChild(title);
+      lines.forEach(function (line) {
+        reservePreview.appendChild(document.createElement('br'));
+        reservePreview.appendChild(document.createTextNode(line));
+      });
+      reservePreview.hidden = false;
+    }
+
+    function setBusy(on) {
+      resBusy = on;
+      if (!resSubmit) return;
+      resSubmit.disabled = on;
+      if (on) {
+        resSubmit.textContent = '접수 중...';
+      } else {
+        resSubmit.innerHTML = resSubmitHTML;
+      }
+    }
+
+    reserveForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (resBusy) return;
+
+      var date = ((document.getElementById('resDate') || {}).value || '').trim();
+      var time = ((document.getElementById('resTime') || {}).value || '').trim();
+      var guests = ((document.getElementById('resGuests') || {}).value || '').trim();
+      var name = ((document.getElementById('resName') || {}).value || '').trim();
+      var phone = ((document.getElementById('resPhone') || {}).value || '').trim();
+      var memo = ((document.getElementById('resMemo') || {}).value || '').trim();
+      var summary = date + ' ' + time + ' · ' + guests + ' · ' + name + ' (' + phone + ')';
+
+      setBusy(true);
+      reservePreview.hidden = true;
+
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: '[앞선 APSUN] 예약 문의 - ' + date + ' ' + time + ' (' + name + ')',
+          _template: 'table',
+          _captcha: 'false',
+          '희망날짜': date,
+          '희망시간': time,
+          '인원': guests,
+          '성함': name,
+          '연락처': phone,
+          '메모': memo || '(없음)'
+        })
+      }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json().catch(function () { return {}; });
+      }).then(function (data) {
+        if (data && data.success !== undefined && String(data.success) !== 'true') {
+          throw new Error(String(data.message || data.success));
+        }
+        var lines = [summary];
+        if (memo) lines.push('메모: ' + memo);
+        renderPreview('예약 문의가 접수되었습니다. 확인 후 연락드리겠습니다.', lines);
+        reserveForm.reset();
+        if (resDateInput) resDateInput.value = tomorrowValue();
+      }).catch(function () {
+        renderPreview('접수에 실패했습니다. 잠시 후 다시 시도해 주시거나 아래로 연락 주세요.', [
+          '전화 ' + FORM_PHONE + ' · 인스타그램 DM ' + FORM_IG,
+          '희망 일시: ' + summary
+        ]);
+      }).then(function () {
+        setBusy(false);
+      });
+    });
+  }
+})();
+
+</script>
+
+</body>
+</html>
