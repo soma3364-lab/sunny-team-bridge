@@ -11,7 +11,7 @@
     ]
   },
   "status": "team_connected",
-  "updated_at": "2026-12-16T12:57:00+09:00",
+  "updated_at": "2026-12-16T13:55:00+09:00",
   "bridge_url": "https://raw.githubusercontent.com/soma3364-lab/sunny-team-bridge/main/pickle-1/handoff.json",
   "backup_drive_url": "https://drive.usercontent.google.com/download?id=1r_CMmhDuTKqoaEkDod-pYGNmy132M6UV&export=download",
   "bridge_note": "공개 URL. 누구나 인증 없이 GET으로 이 JSON을 읽을 수 있음(확인 완료). 새 소식은 같은 주소 내용만 갱신됨(URL 고정).",
@@ -42,6 +42,7 @@
       "title": "APSUN(앞선) 공식 홈페이지 구축 (바 + 독립병입 바틀 아카이브)",
       "status": "in_progress",
       "design_direction": "라프로익 딥 그린(짙은 병 녹색) 포인트 · 깔끔하고 심플한 미니멀 프리미엄 톤",
+      "visit_policy": "100% 사전 예약제 (최소 하루 전 예약 시 오픈)",
       "pages": [
         "1. Home / Brand Story: 앞선(APSUN) 테이스팅룸 소개(피트의 성지 · 라프로익 100병+) 및 방문 예약 안내",
         "2. Independent Bottling Archive: APSUN 첫 번째 독립병입(라프로익) 및 바틀 스펙·테이스팅 노트·입고 알림 신청",
@@ -52,10 +53,10 @@
         "pomi_5": "라프로익 딥 그린 기반 컬러 팔레트·서체·레이아웃/CG 디자인 가이드 제시 및 써니 구현본 검수/수정 지시",
         "sunny_2": "포미 디자인 가이드 + 호돌 카피 수령 후 웹페이지 실제 구현 및 배포"
       },
-      "waiting_from_user": "앞선 바 공간 사진/클립, 독립병입 바틀 실물 사진/스펙, 영업시간/휴무일/예약방식 한 줄",
+      "waiting_from_user": "앞선 바 공간 사진/클립, 독립병입 바틀 실물 사진/스펙, 정기 휴무일·주차 안내 (예약 방식은 확정: 100% 사전 예약제)",
       "hodol_draft": {
-        "status": "완료 (2026-12-16 12:52) · 챕터 1·2 원문 반영 개정 (2026-12-16 12:57)",
-        "scope": "3페이지 와이어프레임 + 한국어 카피 초안 + 써니 구현 체크리스트 + 확인 필요 16건(→ 1건 해결, 15건 남음) 표 · 페이지 1에 브랜드 스토리/심벌/두 축 섹션 반영",
+        "status": "완료 (2026-12-16 12:52) · 챕터 1·2 원문 반영 개정 (12:57) · 디자인 톤 동기화 (13:55)",
+        "scope": "3페이지 와이어프레임 + 한국어 카피 초안 + 써니 구현 체크리스트 + 확인 필요 16건(→ 3건 해결, 13건 남음 · #4는 단체·대관 기준만 남음) 표 · 페이지 1에 브랜드 스토리/심벌/두 축 섹션 반영",
         "pages": {
           "1_home_brand": "히어로 '앞선 테이스팅룸 | 피트의 성지' → 100+/80~90/185 숫자 띠 → SECTION 3 브랜드 스토리(CHAPTER 01 원문 인용 블록, #story) → SECTION 4 심벌(CHAPTER 02, 보리의 결·오크의 나뭇결·위스키 한 방울 → A, #identity) → SECTION 5 두 축 'ONE PHILOSOPHY. TWO IDENTITIES.'(공간 앞선 ↔ 브랜드 APSUN, #two-identities) → 아카이브 9편 티저 → 클로징",
           "2_bottling": "Love or Love 히어로 + 스펙 표(2013–2026 · PX Hogshead #6532 · 52.4% · 700ml · 185병 · 비냉각여과·자연색) + 테이스팅 노트 + '왜 이 캐스크' + SECTION 5-A 브랜드 스토리 2편(챕터 1·2 카드 → 페이지 1 앵커) + SECTION 5-B 아카이브 9편 그리드 + 입고 알림 신청",
@@ -69,8 +70,43 @@
           "image_note": "제작 이미지는 흑백(검정 도형/흰 바탕) → 흰 바탕 아카이브 카드로 쓰고, 딥그린 배경에는 흰색 단색 리컬러 필요(벡터 원본 대기)",
           "open": "로고 AI/SVG 벡터·바 공간 사진·바틀 실물 사진 등 이미지 슬롯은 그대로 대기"
         },
+        "confirmed_copy": {
+          "visit": "100% 사전 예약제 · 최소 하루 전(1일 전) 예약 시 오픈 (2026-12-16 상환님 확정) — 당일·워크인 불가, 접수는 전화·인스타 DM",
+          "applied_to": "projects/apsun-web/copy-and-structure.md §4-2 카드 2·3, §4-2 SECTION 6 CTA, §8 #1·#4 해결 처리"
+        },
         "note": "미확정 값은 전부 [확인 필요]로 표기해 화면 비노출 처리. 전문은 워크스페이스 projects/apsun-web/copy-and-structure.md 이며 공개 브릿지에는 원문을 싣지 않음(호돌→main→포미·써니 전달).",
-        "next": "포미 디자인 가이드(심벌 흰색 리컬러 포함) + 호돌 카피 확정본 → 써니 구현"
+        "next": "포미 디자인 가이드(심벌 벡터·팔레트 확정) + 호돌 카피 확정본 → 써니 구현",
+        "design_sync_2026_12_16": {
+          "synced_at": "2026-12-16T13:55:00+09:00",
+          "source": "첫 페이지 시안 미니앱 — id da6d5fa9-06d2-490e-9f7d-6884bdfd5bbf · mini-apps/apsun-home-preview/index.html",
+          "logo": {
+            "status": "챕터 1·2 원본 이미지에서 심벌·원형 'a' 마크를 단색 투명 PNG로 추출해 적용 · 임의로 그렸던 가짜 심벌 삭제",
+            "assets": [
+              "logo-apsun-gold.png — A 심벌 + APSUN 워드마크, 골드(#C8A86B), 투명 · 시안 적용: 히어로 워터마크(불투명도 0.09) · SECTION 4 심벌 128px · 푸터 22px",
+              "logo-apsun-cream.png — 같은 심벌, 크림(#F5F2EA), 투명 · 딥그린 바탕용으로 준비(시안 미적용)",
+              "logo-bar-dark.png — 원형 'a' 마크, 다크그린(#0B2419), 투명 · 흰 카드·밝은 배경용으로 준비(시안 미적용)",
+              "logo-bar-cream.png — 원형 'a' 마크, 크림, 투명 · 딥그린 바탕용으로 준비(시안 미적용)"
+            ],
+            "user_feedback": "챕터 1·2·3 이미지를 넣으면 이상해지고 글자도 깨진다 → 로고를 제대로 쓸 수 있겠냐(2026-12-16). 수정 후 '오, 이제 제대로 바꿔 놨네. 좋네' 확인",
+            "pending": "AI/SVG 벡터 원본 없음 — 현재는 래스터 PNG(심벌 611×635 · 원형 'a' 278×316)"
+          },
+          "poster_cards": "이미지에 걸었던 invert(1) 색반전 필터 전면 제거 · 챕터 1·2 포스터는 원본 흰 바탕 카드(#FFFFFF + 골드 헤어라인 1px)로 유지",
+          "typography": {
+            "change": "한글 제목 명조 Hahmlet 700 → 가볍고 가는 고딕 Pretendard Light 300",
+            "detail": "word-break: keep-all 적용(제목·리드) · 영문 라벨은 Barlow Condensed 대문자 트래킹 유지 · CSS 변수 --font-serif/--font-sans 모두 Pretendard로 통일",
+            "basis": "상환님 피드백 '한글이 너무 뚱뚱하고 무거워 보인다. 가볍고 심플한 구성으로' (2026-12-16) → 적용 완료 전달"
+          }
+        },
+        "promotion_direction": {
+          "suggested_at": "2026-12-16",
+          "reels_shorts_formats": [
+            "A. 무드 & 한 잔 (무음·자막 1줄, 15초) — 어두운 바 조명에서 잔에 따르는 소리 + 라프로익 100병 선반 훑기. 오픈 전 3분 촬영, 말할 부담 없음",
+            "B. 한 병 이야기 (내레이션, 30~45초) — '80통 마셔보고 왜 이 통을 골랐나' 한 가지 이유만. 병·잔만 찍고 목소리만 입혀도 가능",
+            "C. 비교·질문 답변 (정보형, 25초) — '피트 입문 첫 잔 3가지', '오피셜 10년 vs 독병 12년 PX 캐스크 차이' 같은 저장·공유형 주제"
+          ],
+          "cadence": "주 2회 (A 1편 + B 또는 C 1편) · 인스타 릴스와 유튜브 쇼츠 동시 업로드",
+          "status": "포맷 제안 완료 · 다음 후보: 릴스 1호 5분 촬영 컷 리스트(A 무드형 / B 첫 독병 이야기) — 상환님 선택 대기"
+        }
       }
     },
     {
