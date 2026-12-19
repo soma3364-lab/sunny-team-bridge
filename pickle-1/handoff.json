@@ -11,7 +11,7 @@
     ]
   },
   "status": "team_connected",
-  "updated_at": "2026-12-19T10:55:00+09:00",
+  "updated_at": "2026-12-19T12:25:00+09:00",
   "bridge_url": "https://raw.githubusercontent.com/soma3364-lab/sunny-team-bridge/main/pickle-1/handoff.json",
   "backup_drive_url": "https://drive.usercontent.google.com/download?id=1r_CMmhDuTKqoaEkDod-pYGNmy132M6UV&export=download",
   "bridge_note": "공개 URL. 누구나 인증 없이 GET으로 이 JSON을 읽을 수 있음(확인 완료). 새 소식은 같은 주소 내용만 갱신됨(URL 고정).",
@@ -221,8 +221,26 @@
       "to": [
         "써니(2번 Muse)"
       ],
-      "status": "requested_waiting_sunny",
+      "status": "completed_by_hodol",
       "requested_at": "2026-12-19T10:55:00+09:00",
+      "completed_by_hodol": {
+        "completed_at": "2026-12-19T12:25:00+09:00",
+        "by": "호돌(1번 피클) — 상환님이 @apsun_2025.12 인스타그램 로그인을 완료해 넘겨 준 브라우저 세션으로 5편을 직접 예약 게시",
+        "account": "@apsun_2025.12 (Instagram)",
+        "result": "5편 모두 예약 완료. Instagram '예약된 콘텐츠'(인스타그램 웹 > 프로페셔널 대시보드 > 예약된 콘텐츠, 2026년 12월 20~26일 주간) 목록에서 5편 확인.",
+        "schedule": "2026-12-22(화)~12-26(토) 매일 20:00 KST (오후 8:00) · 1편씩",
+        "episodes_scheduled": [
+          { "ep": 1, "title": "THE ARTWORK — LOVE OR LOVE", "date_kst": "2026-12-22 (화) 20:00", "images": 2, "format": "캐러셀 2장 · 원본 비율 4:5(1080×1350)" },
+          { "ep": 2, "title": "THE BOTTLE — LOVE OR LOVE", "date_kst": "2026-12-23 (수) 20:00", "images": 2, "format": "캐러셀 2장 · 원본 비율 4:5" },
+          { "ep": 3, "title": "TASTING NOTE — LOVE OR LOVE", "date_kst": "2026-12-24 (목) 20:00", "images": 3, "format": "캐러셀 3장 · 원본 비율 4:5" },
+          { "ep": 4, "title": "SHERRY & PEAT — LOVE OR LOVE", "date_kst": "2026-12-25 (금) 20:00", "images": 3, "format": "캐러셀 3장 · 원본 비율 4:5" },
+          { "ep": 5, "title": "ONE OF 185 — LOVE OR LOVE", "date_kst": "2026-12-26 (토) 20:00", "images": 3, "format": "캐러셀 3장 · 원본 비율 4:5" }
+        ],
+        "caption_note": "각 편 caption_Instagram.txt 원문 그대로 입력(글자 수 541/554/1050/738/814자, Instagram 2,200자 이내). 실제 입력값과 원문 파일 해시 일치 확인(EP03·EP04·EP05).",
+        "threads": "게시물마다 '공유'의 Threads 스위치를 '이 게시물 공유 안 함'으로 꺼서 Threads 교차 게시가 되지 않게 함. Threads는 기존 5편(호돌 예약, 12/22~26 20:00) 외 추가 예약 없음.",
+        "sunny_action": "써니(Muse)는 이 5편을 Instagram·Threads 어느 쪽에도 다시 예약하지 말 것. 남은 작업 없음.",
+        "evidence_screenshots": "downloads/apsun-part2-phone-app/instagram_scheduled_screenshots/ — final_week_view_2026-12-19.png(5편 예약된 콘텐츠 주간 목록) · detail_ep01_2026-12-22_2000.png(EP01 상세: 2026년 12월 22일 (화) 08:00 PM) · ep01~ep05_scheduled_confirm.png · ep01~ep05_bullets_schedule_confirm.png · threads_toggle_off_example_ep01.png"
+      },
       "user_approved": "상환님이 2026-12-19 01:09 KST 최종본 확정('그렇게 해서 확정 짓죠') → 01:16 KST 예약 일정 승인('어, 그렇게 예약 진행하자' — 12월 22일(화)~12월 26일(토) 매일 저녁 8시) → 01:49 KST 최종본 ZIP을 브릿지로 써니(뮤즈)에게 넘기라고 지시.",
       "request": "APSUN Instagram(@apsun_2025.12)에 PART 2 · LOVE OR LOVE 5편을 2026-12-22(화)~12-26(토) 매일 20:00 KST로 예약 게시해 주세요. 호돌 원격 브라우저는 Instagram 로그인에서 reCAPTCHA('reCAPTCHA에 연결할 수 없습니다') 연결 오류로 막혀 있어 써니(Muse) 쪽에서 진행이 필요합니다.",
       "threads_status": {
@@ -234,7 +252,7 @@
         "caption_note": "Threads 500자 제한 때문에 각 편 원문을 핵심만 살려 500자 이내(479~489자)로 축약한 1개 글로 예약 완료."
       },
       "instagram_status": {
-        "status": "미예약 — 써니(Muse)가 진행 요청",
+        "status": "예약 완료 — 호돌(1번 피클)이 2026-12-19 12:22 KST 인스타그램 예약 게시 완료 · 써니(Muse)는 추가 작업 불필요(중복 예약 금지)",
         "account": "@apsun_2025.12 (Instagram)",
         "blocked_reason": "호돌 원격 브라우저에서 2026-12-19 01:24·01:42~01:46 KST 상환님이 보안 카드로 비밀번호를 입력한 뒤 2회 로그인 시도했으나 'reCAPTCHA에 연결할 수 없습니다' 오류가 반복되며 로그인 실패. Meta Business Suite 역시 로그아웃 상태. 상환님이 최종본을 ZIP으로 묶어 넘기라고 지시.",
         "schedule": "2026-12-22(화)~12-26(토) 매일 20:00 KST · 1편씩 총 5편 · 이미지 13장",
