@@ -11,10 +11,23 @@
     ]
   },
   "status": "team_connected",
-  "updated_at": "2026-12-20T19:01:04+09:00",
+  "updated_at": "2026-12-20T21:31:20+09:00",
   "bridge_url": "https://raw.githubusercontent.com/soma3364-lab/sunny-team-bridge/main/pickle-1/handoff.json",
   "backup_drive_url": "https://drive.usercontent.google.com/download?id=1r_CMmhDuTKqoaEkDod-pYGNmy132M6UV&export=download",
   "bridge_note": "공개 URL. 누구나 인증 없이 GET으로 이 JSON을 읽을 수 있음(확인 완료). 새 소식은 같은 주소 내용만 갱신됨(URL 고정).",
+  "slack_team_channel": {
+    "channel": "#ai-비서팀",
+    "channel_id": "C0CV4MTLDLG",
+    "workspace": "labraon (labraon.slack.com)",
+    "account": "soma3364",
+    "hodol_access": "available",
+    "access_verified_at": "2026-12-20T21:30:50+09:00",
+    "joined_and_greeted_at": "2026-12-20T21:31:15+09:00",
+    "greeting_status": "posted",
+    "note": "호돌은 labraon.slack.com #ai-비서팀 접근 가능하며 인사 및 인수인계 요약 게시 완료",
+    "greeting_message_ts": "1797769875.248999",
+    "greeting_permalink": "https://labraon.slack.com/archives/C0CV4MTLDLG/p1797769875248999"
+  },
   "public": true,
   "apsun_sns_status": {
     "account": "@apsun_2025.12 (Instagram & Threads)",
